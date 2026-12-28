@@ -5551,7 +5551,11 @@ void main() {`)};function eM(n,t){let e=new qe({roughness:1});return e.name="cit
 `+Det).replace("#include <begin_vertex>",`#include <begin_vertex>
 vF=aF; vG=aG; vW=aW; vH=aH; vCN=normalize(normal); vU=uv;`),yB(s,Net,"wall();")},e.customProgramCacheKey=()=>"citywall",n.patch(e,{kind:"static"})}var Fet=xB+`flat varying float vL; varying vec3 vCt; varying vec4 vM; varying vec2 vU; varying vec3 vCN;
 ${rP}void stuff(){ if(vL>21.5){ sheet(); return; } if(vL>20.5){ plank(); return; } bool pn=vL>19.5; float l=pn?0.:vL; vec4 a=cA(vU,l),n4=cN(vU,l); if(pn){ a=vec4(mix(1./CMEAN[0],a.rgb,.16),.6); n4=vec4(mix(vec2(.5),n4.xy,.12),.5,1.); } vec3 tint=vCt*vCt; float low=cA(vU*.11+dlW.xz*.013,0.).a,fw=max(length(fwidth(vU)),1e-4); vec3 c=a.rgb*CMEAN[int(l)]; if(l<.5) c=mix(vec3(1.),vec3(dot(c,vec3(.333))),.8);
-  if(l==7.||l==8.){ float r=ch(vec3(floor(vU.x/.2),floor(vU.y/.42),3.)); c*=.86+.28*cA(vU*.17,0.).a*1.0; }
+  if(l==7.||l==8.){ float r=ch(vec3(floor(vU.x/.2),floor(vU.y/.42),3.)); c*=.86+.28*cA(vU*.17,0.).a;
+    // old roofs: no two tiles fired alike, some replaced, soot and bleached fields, streaks of rain down the slope, lichen
+    float k=1.-smoothstep(.10,.34,fw),hs=ch(floor(tint*91.)+.5),p1=cn(vU*.21+hs*17.),p2=cn(vU*.83+hs*31.),p3=cn(vU*vec2(3.1,.22)+hs*9.); vec3 g=vec3(dot(c,vec3(.33)));
+    c*=mix(1.,.70+.60*r,k*.75); if(l==7.){ c=mix(c,c*vec3(1.30,1.06,.86),k*step(.93,r)); c=mix(c,g*vec3(.98,.86,.76),k*.55*step(r,.13)); c=mix(c,mix(g,c,.55)*vec3(1.16,1.12,1.04),.60*smoothstep(.45,.85,p1)); }
+    c*=1.-.42*smoothstep(.50,.86,p1*.35+p2*.30+p3*.35+(hs-.5)*.18); float li=smoothstep(.60,.80,cn(vU*2.3+hs*5.)*.55+cn(vU*7.9)*.25+p2*.25)*(.35+.65*hs); c=mix(c,vec3(.25,.24,.16)/max(tint,vec3(.06)),.50*li*(l==7.?1.:.6)); }
   qA=tint*c*(pn?.93+.12*low:.82+.36*low); qR=clamp(n4.b*vM.y*2.,.04,1.); qM=vM.x; qAO=n4.a;
   vec3 N=normalize(vCN); vec3 q0=dFdx(dlW),q1=dFdy(dlW); vec2 s0=dFdx(vU),s1=dFdy(vU); vec3 q1p=cross(q1,N),q0p=cross(N,q0),T=q1p*s0.x+q0p*s1.x,B=q1p*s0.y+q0p*s1.y; float dt=max(dot(T,T),dot(B,B)),sc=dt==0.?0.:inversesqrt(dt); vec2 nm=(n4.xy*2.-1.)*(l==7.?1.35:1.); if(dot(cross(q0,q1),N)<0.){ T=-T; B=-B; } qN=normalize(N+(T*nm.x+B*nm.y)*sc);
   float wet=vM.z; if(wet>0.){ float w=wet*smoothstep(.15,.6,N.y)*smoothstep(.30,.62,cn(dlW.xz*.55)*.6+cn(dlW.xz*2.3)*.25+.3*(1.-a.a)); qA*=mix(1.,.50,w); qR=mix(qR,.14,w*.9); qN=normalize(mix(qN,N,w*.45)); }
