@@ -455,3 +455,4 @@ html.phone{--sl:env(safe-area-inset-left,0px);--m:max(calc(var(--u)*4.5),calc(va
 .phone .home{left:max(calc(var(--u)*5.4),calc(var(--sl) + 6px));right:max(calc(var(--u)*5.4),calc(var(--sl) + 6px))}
 .phone [data-m=options] .sheet::after,.phone [data-m=prefs] .sheet::after,.phone .closet::before{left:max(calc(var(--u)*5.4),calc(var(--sl) + 6px))}
 @media (max-height:470px) and (min-aspect-ratio:11/10){.phone #ui:is([data-m=options],[data-m=prefs]) .sheet::after{display:none}.phone :is([data-m=options],[data-m=prefs]) .body{top:0!important;flex-direction:row-reverse;gap:calc(var(--u)*2)}.phone :is([data-m=options],[data-m=prefs]) .acts{width:auto;flex-direction:column;align-items:stretch;gap:12px}.phone :is([data-m=options],[data-m=prefs]) .acts .act{align-self:stretch!important;text-align:center;padding:.9em 1.1em .85em}.phone .sheet{--gp:calc(var(--u)*1.6)}}
+@media (min-aspect-ratio:11/10){.phone .grid{padding-left:max(calc(var(--u)*5.4),calc(var(--sl) + 8px))}}
